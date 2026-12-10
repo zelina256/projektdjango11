@@ -1,0 +1,42 @@
+    <!-- nis footer -->
+    <footer class="site-footer mt-5 pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <a class="d-flex align-items-center gap-2 mb-3 footer-brand" href="index.html">
+                        <img src="images/logo.png" alt="Coffee shop logo" width="56" height="56">
+                        <span class="h4 mb-0">Coffee shop</span>
+                    </a>
+                    <p class="small mb-3">Freshly roasted coffee and a cozy place to meet friends.</p>
+                    <address class="small mb-0">
+                        <div class="mb-1"><i class="fa-solid fa-location-dot me-2"></i>Main Street 1, City</div>
+                        <div class="mb-1"><i class="fa-regular fa-envelope me-2"></i><a href="mailto:info@gmail.com">info@gmail.com</a></div>
+                        <div><i class="fa-solid fa-phone me-2"></i><a href="tel:00000000">000000</a></div>
+                    </address>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h5 class="mb-3">Quick links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a href="{% url 'homePage' %}">Home</a></li>
+                        <li class="mb-2"><a href="{% url 'aboutPage' %}">About</a></li>
+                        <li class="mb-2"><a href="{% url 'contactPage' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h5 class="mb-3">Subscribe</h5>
+                    <p class="small">Get news and offers straight to your inbox.</p>
+                    <form>
+                        <label for="subscribe-email" class="visually-hidden">Email address</label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="subscribe-email"
+                                placeholder="Your email" required>
+                            <button class="btn btn-brand" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="text-center small mb-0">&copy; 2026 Coffee shop. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- fund footer -->
