@@ -1,0 +1,22 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %} Products page | Coffee shop {% endblock %}
+{% block content %}
+<main class="container">
+    <h1>All Products</h1>
+    <div class="row">
+        {% for product in allProducts %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card">
+                <img src="{{product.product_image}}" class="card-img-top" alt="{{product.product_desc}}">
+                <div class="card-body">
+                    <h5 class="card-title">{{product.product_name}}</h5>
+                    <p class="card-text">{{product.product_desc}}</p>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}
