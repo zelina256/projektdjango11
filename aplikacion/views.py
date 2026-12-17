@@ -11,3 +11,8 @@ def products(request):
     allProducts = Product.objects.all()
     context = {"allProducts":allProducts}
     return render(request, "products.html", context)
+
+def detailProduct(request, slug):
+    infoProduct = Product.objects.get(product_slug=slug)
+    context = {"infoProduct":infoProduct}
+    return render(request, "detailProduct.html", context)
