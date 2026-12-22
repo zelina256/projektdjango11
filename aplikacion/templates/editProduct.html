@@ -1,0 +1,62 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %} Edit product {% endblock %}
+{% block content %}
+<div class="container page-shell">
+	<h1 class="page-heading">Edit product</h1>
+
+	<div class="card mb-4">
+		<div class="card-body">
+			<form method="POST" enctype="multipart/form-data">
+				{% csrf_token %}
+				<div class="mb-3">
+					<label for="product_name" class="form-label">Product Name</label>
+					<input type="text" class="form-control" id="product_name" name="product_name" value="{{ form_data.product_name }}">
+					{% if errors.product_name %}
+						<div class="text-danger small mt-1">{{ errors.product_name }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="product_desc" class="form-label">Description</label>
+					<textarea class="form-control" id="product_desc" name="product_desc" rows="3">{{ form_data.product_desc }}</textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="product_price" class="form-label">Price</label>
+					<input type="text" class="form-control" id="product_price" name="product_price" value="{{ form_data.product_price }}">
+					{% if errors.product_price %}
+						<div class="text-danger small mt-1">{{ errors.product_price }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="product_category" class="form-label">Category</label>
+					<select class="form-select" id="product_category" name="product_category">
+						<option value="">Select category</option>
+						{% for category in categories %}
+							<option value="{{ category.pk }}" {% if form_data.product_category == category.pk|stringformat:"s" %}selected{% endif %}>
+								{{ category.category_name }}
+							</option>
+						{% endfor %}
+					</select>
+					{% if errors.product_category %}
+						<div class="text-danger small mt-1">{{ errors.product_category }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="product_image" class="form-label">Image</label>
+					{% if product.product_image %}
+						<div class="mb-2"><img src="{{ product.product_image.url }}" alt="{{ product.product_name }}" width="120"></div>
+					{% endif %}
+					<input type="file" class="form-control" id="product_image" name="product_image" accept="image/*">
+				</div>
+
+				<button type="submit" class="btn btn-primary">Save changes</button>
+				<a href="{% url 'accessPage' %}" class="btn btn-outline-secondary">Cancel</a>
+			</form>
+		</div>
+	</div>
+</div>
+{% endblock %}

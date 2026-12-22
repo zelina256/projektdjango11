@@ -1,0 +1,5 @@
+main {
+    min-height: 70vh;
+    background-color: var(--color-brand-1);
+    padding: 4rem 1.5rem;
+}

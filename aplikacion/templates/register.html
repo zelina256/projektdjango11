@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %} Register Page {% endblock %}
+{% block content %}
+<div class="container page-shell">
+    <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 brand-card p-4 p-md-5">
+    <h1 class="page-heading">Register Page</h1>
+    {% if errors %}
+        <div class="alert alert-danger" role="alert">
+            Please fix the highlighted fields.
+        </div>
+    {% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="firstName" class="form-label">First Name </label>
+            <input type="text" class="form-control" id="firstName" name="firstName" value="{{ form_data.firstName|default:'' }}">
+            {% if errors.firstName %}
+                <div class="text-danger small mt-1">{{ errors.firstName }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label for="lastName" class="form-label">Last Name </label>
+            <input type="text" class="form-control" id="lastName" name="lastName" value="{{ form_data.lastName|default:'' }}">
+            {% if errors.lastName %}
+                <div class="text-danger small mt-1">{{ errors.lastName }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label for="username" class="form-label">Username </label>
+            <input type="text" class="form-control" id="username" name="username" value="{{ form_data.username|default:'' }}">
+            {% if errors.username %}
+                <div class="text-danger small mt-1">{{ errors.username }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email </label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email|default:'' }}">
+            {% if errors.email %}
+                <div class="text-danger small mt-1">{{ errors.email }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password">
+            {% if errors.password %}
+                <div class="text-danger small mt-1">{{ errors.password }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label for="repassword" class="form-label">Confirm Password</label>
+            <input type="password"
+                class="form-control" id="repassword" name="repassword">
+            {% if errors.repassword %}
+                <div class="text-danger small mt-1">{{ errors.repassword }}</div>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+    </div>
+    </div>
+</div>
+{% endblock %}

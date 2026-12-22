@@ -1,0 +1,73 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %} Edit item {% endblock %}
+{% block content %}
+<div class="container pt-5 pb-5">
+	<h1 class="pt-5">Edit item</h1>
+
+	<div class="card mb-4">
+		<div class="card-body">
+			<form method="POST" enctype="multipart/form-data">
+				{% csrf_token %}
+				<div class="mb-3">
+					<label for="item_name" class="form-label">Item Name</label>
+					<input type="text" class="form-control" id="item_name" name="item_name" value="{{ form_data.item_name }}">
+					{% if errors.item_name %}
+						<div class="text-danger small mt-1">{{ errors.item_name }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="item_description" class="form-label">Description</label>
+					<textarea class="form-control" id="item_description" name="item_description" rows="3">{{ form_data.item_description }}</textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="item_price" class="form-label">Price</label>
+					<input type="text" class="form-control" id="item_price" name="item_price" value="{{ form_data.item_price }}">
+					{% if errors.item_price %}
+						<div class="text-danger small mt-1">{{ errors.item_price }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="item_category" class="form-label">Category</label>
+					<select class="form-select" id="item_category" name="item_category">
+						<option value="">Select category</option>
+						{% for category in categories %}
+							<option value="{{ category.pk }}" {% if form_data.item_category == category.pk|stringformat:"s" %}selected{% endif %}>
+								{{ category.category_name }}
+							</option>
+						{% endfor %}
+					</select>
+					{% if errors.item_category %}
+						<div class="text-danger small mt-1">{{ errors.item_category }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="item_colors" class="form-label">Colors</label>
+					<select class="form-select" id="item_colors" name="item_colors" multiple>
+						{% for color in colors %}
+							<option value="{{ color.id }}" {% if color.id|stringformat:'s' in selected_color_ids %}selected{% endif %}>
+								{{ color.color_name }}
+							</option>
+						{% endfor %}
+					</select>
+				</div>
+
+				<div class="mb-3">
+					<label for="item_image" class="form-label">Image</label>
+					{% if item.item_image %}
+						<div class="mb-2"><img src="{{ item.item_image.url }}" alt="{{ item.item_name }}" width="120"></div>
+					{% endif %}
+					<input type="file" class="form-control" id="item_image" name="item_image" accept="image/*">
+				</div>
+
+				<button type="submit" class="btn btn-primary">Save changes</button>
+				<a href="{% url 'accessPage' %}" class="btn btn-outline-secondary">Cancel</a>
+			</form>
+		</div>
+	</div>
+</div>
+{% endblock %}

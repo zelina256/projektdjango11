@@ -1,0 +1,75 @@
+{% extends 'index.html' %}
+{% block title %}Reservation{% endblock %}
+{% block content %}
+<div class="container page-shell">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="brand-card p-4 p-md-5">
+            <h1 class="page-heading h2">Reservation Form</h1>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <div class="text-danger small mt-1">{{ form.name.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.surname.id_for_label }}" class="form-label">Surname</label>
+                    {{ form.surname }}
+                    {% if form.surname.errors %}
+                        <div class="text-danger small mt-1">{{ form.surname.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="text-danger small mt-1">{{ form.email.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.number_of_person.id_for_label }}" class="form-label">Number of persons</label>
+                    {{ form.number_of_person }}
+                    {% if form.number_of_person.errors %}
+                        <div class="text-danger small mt-1">{{ form.number_of_person.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.reservation_date.id_for_label }}" class="form-label">Reservation date</label>
+                    {{ form.reservation_date }}
+                    {% if form.reservation_date.errors %}
+                        <div class="text-danger small mt-1">{{ form.reservation_date.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.reservation_time.id_for_label }}" class="form-label">Reservation time</label>
+                    {{ form.reservation_time }}
+                    {% if form.reservation_time.errors %}
+                        <div class="text-danger small mt-1">{{ form.reservation_time.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Reservation</button>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

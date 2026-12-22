@@ -1,0 +1,22 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %} {{infoCategory.category_name}} page | Coffee {% endblock %}
+{% block content %}
+<main class="container page-shell">
+    <h1 class="page-heading">{{infoCategory.category_name}}</h1>
+    <div class="row">
+        {% for product in categoryProducts %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card">
+                <img src="{{product.product_image.url}}" class="card-img-top" alt="{{product.product_desc}}">
+                <div class="card-body">
+                    <h5 class="card-title">{{product.product_name}}</h5>
+                    <p class="card-text">{{product.product_desc}}</p>
+                    <a href="{% url 'detailProductPage' product.product_slug %}" class="btn btn-primary">View More</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

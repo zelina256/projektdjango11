@@ -1,0 +1,119 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %} User page {% endblock %}
+{% block content %}
+<div class="container page-shell">
+	<h1 class="page-heading">Access page</h1>
+	<p>Hello {{ user.username }}</p>
+
+	{% if messages %}
+		{% for message in messages %}
+			<div class="alert alert-success">{{ message }}</div>
+		{% endfor %}
+	{% endif %}
+
+	<div class="card mb-4">
+		<div class="card-header">
+			<strong>Create Product</strong>
+		</div>
+		<div class="card-body">
+			<form method="POST" enctype="multipart/form-data">
+				{% csrf_token %}
+				<div class="mb-3">
+					<label for="product_name" class="form-label">Product Name</label>
+					<input type="text" class="form-control" id="product_name" name="product_name" value="{{ form_data.product_name|default:'' }}">
+					{% if errors.product_name %}
+						<div class="text-danger small mt-1">{{ errors.product_name }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="product_desc" class="form-label">Description</label>
+					<textarea class="form-control" id="product_desc" name="product_desc" rows="3">{{ form_data.product_desc|default:'' }}</textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="product_price" class="form-label">Price</label>
+					<input type="text" class="form-control" id="product_price" name="product_price" value="{{ form_data.product_price|default:'' }}">
+					{% if errors.product_price %}
+						<div class="text-danger small mt-1">{{ errors.product_price }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="product_category" class="form-label">Category</label>
+					<select class="form-select" id="product_category" name="product_category">
+						<option value="">Select category</option>
+						{% for category in categories %}
+							<option value="{{ category.pk }}" {% if form_data.product_category == category.pk|stringformat:"s" %}selected{% endif %}>
+								{{ category.category_name }}
+							</option>
+						{% endfor %}
+					</select>
+					{% if errors.product_category %}
+						<div class="text-danger small mt-1">{{ errors.product_category }}</div>
+					{% endif %}
+				</div>
+
+				<div class="mb-3">
+					<label for="product_image" class="form-label">Image</label>
+					<input type="file" class="form-control" id="product_image" name="product_image" accept="image/*">
+					{% if errors.product_image %}
+						<div class="text-danger small mt-1">{{ errors.product_image }}</div>
+					{% endif %}
+				</div>
+
+				<button type="submit" class="btn btn-primary">Create Product</button>
+			</form>
+		</div>
+	</div>
+
+	<div class="card mb-4">
+		<div class="card-header">
+			<strong>Products</strong>
+		</div>
+		<div class="card-body">
+			<div class="table-responsive">
+				<table class="table table-striped align-middle">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Image</th>
+							<th>Name</th>
+							<th>Category</th>
+							<th>Price</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for product in products %}
+							<tr>
+								<td>{{ product.id }}</td>
+								<td>
+									{% if product.product_image %}
+										<img src="{{ product.product_image.url }}" alt="{{ product.product_name }}" width="70">
+									{% endif %}
+								</td>
+								<td>{{ product.product_name }}</td>
+								<td>{% if product.product_category %}{{ product.product_category.category_name }}{% endif %}</td>
+								<td>{% if product.product_price %}${{ product.product_price }}{% endif %}</td>
+								<td>
+									<a href="{% url 'editProductPage' product.id %}" class="btn btn-sm btn-warning">Edit</a>
+									<form method="POST" action="{% url 'deleteProductPage' product.id %}" class="d-inline">
+										{% csrf_token %}
+										<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this product?');">Delete</button>
+									</form>
+								</td>
+							</tr>
+						{% empty %}
+							<tr>
+								<td colspan="6" class="text-center">No products found.</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}
